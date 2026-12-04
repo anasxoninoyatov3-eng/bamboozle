@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планета Земля — Правда или ложь</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ПЛАНЕТА ЗЕМЛЯ · ПРАВДА ИЛИ ЛОЖЬ</h1>
+    <p>24 утверждения · выбор по номеру · порядок 1 → 2 → 1 → 2</p>
+  </header>
+
+  <main>
+    <section id="play">
+      <div class="bar">
+        <div class="turn-badge" id="turnText">Ход команды 1</div>
+        <div class="rem-text" id="remaining">Осталось: 24</div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="team-box active" id="score0">
+          <div>
+            <strong id="name0">Команда 1</strong>
+            <small>Очередь 1</small>
+          </div>
+          <span id="points0">0</span>
+        </div>
+        <div class="team-box" id="score1">
+          <div>
+            <strong id="name1">Команда 2</strong>
+            <small>Очередь 2</small>
+          </div>
+          <span id="points1">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="board-head">
+          <h2>Поле утверждений</h2>
+          <span>Выберите любой свободный номер</span>
+        </div>
+        <div class="grid" id="board"></div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" onclick="resetGame()">
+          <i class="fa-solid fa-rotate-left"></i> Сбросить счёт
+        </button>
+      </div>
+    </section>
+
+    <section class="modal" id="questionPanel">
+      <div class="modal-box">
+        <div class="q-tag" id="qmeta"></div>
+        <div class="q-text" id="question"></div>
+        <div class="tf-grid">
+          <button class="tf-btn" id="btnTrue" onclick="pickTF(true)">
+            <i class="fa-solid fa-check"></i> Правда
+          </button>
+          <button class="tf-btn" id="btnFalse" onclick="pickTF(false)">
+            <i class="fa-solid fa-xmark"></i> Ложь
+          </button>
+        </div>
+        <div class="ans-box" id="answer"></div>
+        <div class="modal-btns">
+          <button class="btn-rust" id="revealBtn" onclick="reveal()">
+            <i class="fa-solid fa-eye"></i> Показать ответ
+          </button>
+          <button class="btn-forest hidden" id="awardTurnBtn" onclick="awardCurrentTurn()">
+            <i class="fa-solid fa-check"></i> +1 текущей команде
+          </button>
+          <button class="btn-ghost hidden" id="noPoint" onclick="finishQuestion()">
+            Без балла
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card finish-card hidden" id="finish">
+      <h2 id="winner"></h2>
+      <p id="finalScore"></p>
+      <button class="btn-forest" onclick="resetGame()">Играть снова</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
